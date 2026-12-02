@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explora el mantenimiento de tu moto, consulta un estimado y solicita tu cita con JJD Motos 360° en Bogotá.">
+<title>JJD Motos 360° | Taller de motocicletas en Bogotá</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="catalogo.js"></script>
+<script defer src="config.js"></script>
+<script defer src="moto.js"></script>
+<script defer src="app.js"></script>
+<script defer src="agenda.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#" aria-label="JJD Motos 360°, inicio"><img class="brand-art" src="assets/marca-360.png" alt="JJD Motos 360°"></a>
+<details class="menu" id="menu"><summary>Menú</summary><nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#explora">Explora 360°</a><a href="#repuestos">Repuestos</a><a href="#sedes">Ubicación</a></nav></details>
+<div class="header-social" id="header-social" aria-label="Redes sociales"></div><button class="subtle" id="profile-open">Mi moto</button><a class="btn nav-cta" href="#agenda">Solicitar cita</a>
+</div></header>
+<main id="contenido">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-inner">
+<p class="eyebrow">BOGOTÁ · MANTENIMIENTO ESPECIALIZADO</p>
+<h1 id="hero-title">Tu moto.<br><em>En mejores manos.</em></h1>
+<p class="intro" id="hero-copy">Planifica el mantenimiento según tu modelo y kilometraje, consulta el plan y coordina la visita con el taller.</p>
+<div class="actions"><a class="btn" href="#agenda">Solicitar mantenimiento</a><a class="btn outline" href="#explora">Explorar moto 360°</a></div>
+</div><span class="hero-credit" id="hero-credit">Imagen ilustrativa</span></section>
+<div class="strip"><div class="wrap"><span>DIAGNÓSTICO</span><span>MANTENIMIENTO INTEGRAL</span><span>REPUESTOS</span></div></div>
+<section class="wrap section" id="servicios"><p class="eyebrow">SERVICIOS DE TALLER</p><h2>Cuida cada kilómetro</h2>
+<div class="cards"><article><span class="card-tag">Inspección</span><h3>Diagnóstico</h3><p>Cuéntanos qué estás notando en tu moto para orientar la revisión en taller.</p></article><article><span class="card-tag">Prevención</span><h3>Plan integral</h3><p>Revisión de motor, frenos y transmisión según el modelo, el kilometraje y el estado de la moto.</p></article><article><span class="card-tag">Consulta</span><h3>Repuestos</h3><p>Consulta la referencia, compatibilidad y disponibilidad con el equipo del taller.</p></article></div>
+</section>
+<section class="scene-section" id="explora"><div class="wrap section">
+<p class="eyebrow">VISOR INTERACTIVO</p><h2>Conoce tu moto en 360°</h2>
+<div class="grid viewer">
+<div class="stage"><canvas id="moto" width="800" height="460" role="img" aria-label="Ilustración tridimensional de una motocicleta"></canvas><p id="viewer-loading" role="status">Cargando visor 3D…</p><div class="stage-label">ILUSTRACIÓN 3D</div></div>
+<div class="panel"><label for="viewer-model">Modelo de referencia</label><select id="viewer-model"></select><p>Arrastra para girar, elige un componente para acercarte o activa el despiece. La geometría aproxima proporciones y detalles para explicar los componentes.</p>
+<div class="controls"><button id="left" aria-label="Girar a la izquierda">↶</button><button id="right" aria-label="Girar a la derecha">↷</button><button id="out" aria-label="Alejar">−</button><button id="in" aria-label="Acercar">+</button><button id="reset">Restablecer</button><button id="explode" aria-pressed="false">Despiece</button></div>
+<div class="controls components" id="components"></div><p id="component-info" aria-live="polite"></p><figure id="official-reference" hidden><img id="official-photo" alt="" referrerpolicy="no-referrer"><figcaption><a id="official-source" target="_blank" rel="noopener noreferrer">Foto de referencia · Grupo UMA Colombia</a></figcaption></figure><a href="#agenda" id="use-model">Cotizar este modelo</a></div>
+</div></div></section>
+<section class="wrap section" id="agenda"><p class="eyebrow">SOLICITUD DE SERVICIO</p><h2>Planea tu próxima visita</h2>
+<div class="grid booking"><form class="panel" id="booking-form" method="post">
+<label for="model">Modelo</label><select id="model" required></select>
+<label for="km">Kilometraje actual</label><input id="km" type="number" min="0" max="999999" step="1" inputmode="numeric" placeholder="Ej. 12500" required>
+
+<label for="contact">Canal de atención</label><select id="contact"></select>
+<button class="btn" type="submit">Ver plan y cotización</button>
+</form>
+<div class="panel estimate"><h3>Plan y cotización</h3><p id="estimate-status" aria-live="polite">Selecciona el modelo y el kilometraje para consultar la referencia de mantenimiento.</p><div id="estimate-result" hidden><div id="manual-summary"></div><table><thead><tr><th scope="col">Concepto</th><th scope="col">Valor en COP</th></tr></thead><tbody id="estimate-lines"></tbody><tfoot><tr><th scope="row">Total</th><td id="total"></td></tr></tfoot></table><p>El taller cotiza repuestos y mano de obra según la versión, el historial y la inspección. Toda variación requiere tu aprobación antes de realizar el trabajo.</p><a id="send" class="btn" target="_blank" rel="noopener noreferrer">Consultar cotización por WhatsApp</a><small>WhatsApp abre un mensaje de consulta para revisar y enviar.</small></div></div>
+</div><div class="panel agenda-account" id="calendar"><h3>Agenda de demostración</h3><p id="agenda-state" role="status">Para ver cupos, inicia la demo con el servidor local.</p><button class="btn" id="auth-open" hidden>Ingresar o crear perfil</button><form id="reserve-form" method="post" hidden><label for="slot">Cupo de demostración</label><select id="slot" required></select><div id="reserve-captcha"></div><button class="btn" type="submit">Reservar cupo de demo</button><button type="button" class="subtle" id="logout">Cerrar sesión</button></form></div></section>
+<section class="wrap section" id="repuestos"><p class="eyebrow">CONSULTA CON EL TALLER</p><h2>Repuestos y consumibles</h2><p>Pregunta por disponibilidad, precio y compatibilidad para tu moto.</p><div class="cards" id="parts"></div></section>
+<section class="wrap section" id="media" hidden><p class="eyebrow">EL TALLER</p><h2>Galería y videos</h2><div class="cards" id="media-items"></div></section>
+<section class="scene-section" id="sedes"><div class="wrap section"><p class="eyebrow">BOGOTÁ</p><h2>Encuentra el taller</h2><div class="grid locations" id="locations"></div></div></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#">JJD MOTOS <b>360°</b></a><div id="socials"></div><button id="help-open" class="subtle">Antes de tu visita</button></div></footer>
+<a id="chat" class="chat" target="_blank" rel="noopener noreferrer">WhatsApp del taller</a>
+<dialog id="help"><form method="dialog"><button class="close" aria-label="Cerrar">×</button></form><h2>Antes de tu visita</h2><p>Ten a mano el modelo, el kilometraje y, si lo tienes, el registro del último mantenimiento. Confirma la sede y el horario con el taller antes de salir.</p><a class="btn" href="#agenda" id="help-agenda">Preparar mi solicitud</a></dialog>
+<dialog id="profile"><form method="dialog"><button class="close" aria-label="Cerrar">×</button></form><h2>Mi moto</h2><p>Guarda el modelo y kilometraje en este navegador. El perfil para acceder a la agenda se crea desde la sección de agenda.</p><form id="profile-form"><label for="saved-model">Modelo</label><select id="saved-model" required></select><label for="saved-km">Kilometraje</label><input id="saved-km" type="number" min="0" max="999999" step="1" required><div class="actions"><button class="btn" type="submit">Guardar en este navegador</button><button class="subtle" type="button" id="profile-clear">Borrar</button></div><p id="profile-status" role="status"></p></form></dialog>
+<dialog id="auth"><form method="dialog"><button class="close" aria-label="Cerrar">×</button></form><h2>Perfil de agenda</h2><p>Cuenta local de prueba. Usa un correo y una contraseña exclusivos de la demo.</p><form id="auth-form" method="post"><label for="auth-email">Correo</label><input id="auth-email" type="email" maxlength="254" autocomplete="username" required><label for="auth-password">Contraseña</label><input id="auth-password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required><div id="auth-captcha"></div><div class="actions"><button class="btn" value="login">Ingresar</button><button class="subtle" value="register">Crear perfil</button></div><p id="auth-status" role="status"></p></form></dialog>
+</body></html>
